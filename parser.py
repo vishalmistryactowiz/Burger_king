@@ -9,12 +9,11 @@ def read_data(file):
 def parser(data):
     store_list = []
     stores = data.xpath('//div[contains(@class,"store-info-box")]')
-
     for store in stores:
-        name = store.xpath('string(.//*[contains(@class,"outlet-name")])').strip()
-        address = store.xpath('string(.//*[contains(@class,"outlet-address")])').strip()
-        phone = store.xpath('string(.//*[contains(@class,"outlet-phone")])').strip()
-        timing = store.xpath('string(.//*[contains(@class,"outlet-timings")])').strip()
+        name = store.xpath('string(.//li[@class="outlet-name"]//div[@class="info-text"])').strip()
+        address = store.xpath('string(.//li[@class="outlet-address"]//div[@class="info-text"])').strip()
+        phone = store.xpath('string(.//li[@class="outlet-phone"]//div[@class="info-text"])').strip()
+        timing = store.xpath('string(.//li[@class="outlet-timings"]//div[@class="info-text"])').strip()
 
         store_dict = {
             "Name": name,
@@ -22,7 +21,6 @@ def parser(data):
             "Phone": phone,
             "Timing": timing
         }
-
         store_list.append(store_dict)
     return store_list
 
